@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 650" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bimaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="50%" stop-color="#C59B27"/>
+      <stop offset="100%" stop-color="#6E5000"/>
+    </linearGradient>
+    <linearGradient id="bimaKain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#112244"/>
+      <stop offset="50%" stop-color="#0A162B"/>
+      <stop offset="100%" stop-color="#050B14"/>
+    </linearGradient>
+    <pattern id="bimaPat" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#FFD700" stroke-width="1"/>
+    </pattern>
+    <filter id="shadowBima" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <style>
+    .gold { fill: url(#bimaGold); stroke: #331A00; stroke-width: 1.5; }
+    .kain { fill: url(#bimaKain); stroke: #FFD700; stroke-width: 1.5; }
+    .pat { fill: url(#bimaPat); stroke: #FFD700; stroke-width: 1; }
+    .line { stroke: #FFF3B0; stroke-width: 1.2; fill: none; }
+  </style>
+  <g id="wayang-root" filter="url(#shadowBima)">
+    <line x1="150" y1="50" x2="150" y2="640" stroke="#1A0D00" stroke-width="6" stroke-linecap="round"/>
+    <!-- Bima: Broad chest, bulky, wearing kancut waluya, kukut -->
+    <g id="torso">
+      <path d="M100 310 Q150 290 200 310 L210 490 Q150 520 90 490 Z" class="kain"/>
+      <path d="M100 310 Q150 290 200 310 L210 490 Q150 520 90 490 Z" class="pat"/>
+      <path d="M95 305 L205 305 L210 330 L90 330 Z" class="gold"/>
+      <!-- Broad Torso -->
+      <path d="M110 170 Q150 150 190 170 L200 310 Q150 325 100 310 Z" class="gold"/>
+      <path d="M130 190 Q150 180 170 190 Q175 230 150 270 Q125 230 130 190 Z" class="line"/>
+      <!-- Legs (Strong stance) -->
+      <g id="legs">
+        <path d="M105 490 Q90 560 80 625 L100 630 Q115 570 125 490 Z" class="gold"/>
+        <path d="M195 490 Q210 560 220 625 L200 630 Q185 570 175 490 Z" class="gold"/>
+      </g>
+      <!-- Neck -->
+      <path d="M140 155 L160 155 L160 175 L140 175 Z" class="gold"/>
+      <!-- Head Bima (Bン Wajah tegas, rambut gelung besar / supit urang, kuku pancanaka) -->
+      <g id="head">
+        <path d="M135 90 Q110 110 125 145 Q138 165 152 160 Q170 130 160 90 Z" class="gold"/>
+        <path d="M125 120 Q115 125 120 133 Q128 138 133 130 Z" class="gold"/>
+        <path d="M132 115 Q145 112 152 118" stroke="#000" stroke-width="3" fill="none"/>
+        <!-- Rambut / Gelung Bima -->
+        <path d="M130 90 Q150 60 170 90 Q190 50 150 30 Q110 50 130 90 Z" class="gold"/>
+      </g>
+    </g>
+    <!-- Left arm -->
+    <g id="arm-left">
+      <path d="M110 180 Q80 190 70 230 L85 240 Q100 210 120 195 Z" class="gold"/>
+      <path d="M70 230 Q50 270 65 305 L80 295 Q70 265 85 240 Z" class="gold"/>
+    </g>
+    <!-- Right arm (Dynamic) -->
+    <g id="arm-right" transform="translate(190, 180) rotate(-10)">
+      <path d="M0 0 Q30 10 40 45 L25 55 Q10 30 -5 10 Z" class="gold"/>
+      <g id="forearm-right" transform="translate(40, 45)">
+        <path d="M0 0 Q35 35 55 65 L40 75 Q20 45 0 10 Z" class="gold"/>
+        <!-- Kuku Pancanaka (Claw) -->
+        <path d="M55 65 Q70 80 65 90 Q50 85 40 75 Z" class="gold"/>
+      </g>
+    </g>
+  </g>
+</svg>

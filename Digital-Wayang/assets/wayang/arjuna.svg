@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 650" width="100%" height="100%">
+  <defs>
+    <!-- Gold / Brass Gradients for Traditional Wayang Look -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="30%" stop-color="#D4AF37"/>
+      <stop offset="70%" stop-color="#AA771C"/>
+      <stop offset="100%" stop-color="#553300"/>
+    </linearGradient>
+    <linearGradient id="goldGradRev" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="30%" stop-color="#D4AF37"/>
+      <stop offset="70%" stop-color="#AA771C"/>
+      <stop offset="100%" stop-color="#553300"/>
+    </linearGradient>
+    <linearGradient id="batikKain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B0000"/>
+      <stop offset="50%" stop-color="#5C0000"/>
+      <stop offset="100%" stop-color="#2A0000"/>
+    </linearGradient>
+    <pattern id="batikPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M10 0 L20 10 L10 20 L0 10 Z" fill="none" stroke="#D4AF37" stroke-width="0.8"/>
+      <circle cx="10" cy="10" r="3" fill="#D4AF37"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <style>
+    .gold-fill { fill: url(#goldGrad); stroke: #331A00; stroke-width: 1.5; }
+    .gold-fill-rev { fill: url(#goldGradRev); stroke: #331A00; stroke-width: 1.5; }
+    .kain-fill { fill: url(#batikKain); stroke: #D4AF37; stroke-width: 1.5; }
+    .kain-pat { fill: url(#batikPattern); stroke: #D4AF37; stroke-width: 1; }
+    .detail-line { stroke: #221100; stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .carve { stroke: #FFF3B0; stroke-width: 0.8; fill: none; opacity: 0.8; }
+  </style>
+
+  <g id="wayang-root" filter="url(#shadow)">
+    <!-- BACKING / STICK / TLUTUKAN (Center spine pole) -->
+    <line x1="150" y1="50" x2="150" y2="640" stroke="#1A0D00" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- TORSO & HEAD GROUP -->
+    <g id="torso">
+      <!-- Kain / Wiron / Jarik -->
+      <path d="M115 320 Q150 310 185 320 L195 480 Q150 510 105 480 Z" class="kain-fill"/>
+      <path d="M115 320 Q150 310 185 320 L195 480 Q150 510 105 480 Z" class="kain-pat"/>
+      <!-- Gold Rim on Kain / Ampok-ampok -->
+      <path d="M112 315 L188 315 L192 335 L108 335 Z" class="gold-fill"/>
+      <!-- Sembong / Sabuk -->
+      <path d="M115 335 L185 335 L180 390 L120 390 Z" class="gold-fill"/>
+      <path d="M130 335 L130 390 M150 335 L150 390 M170 335 L170 390" class="detail-line"/>
+
+      <!-- Body / Dada Langsing Arjuna -->
+      <path d="M125 180 Q150 170 175 180 L185 320 Q150 330 115 320 Z" class="gold-fill"/>
+      <!-- Ukiran Dada / Sumping Badan -->
+      <path d="M140 210 Q150 200 160 210 Q165 240 150 280 Q135 240 140 210 Z" class="carve"/>
+      <circle cx="150" cy="230" r="4" class="gold-fill"/>
+
+      <!-- LEGS / KAKI WAYANG -->
+      <g id="legs">
+        <!-- Leg Left -->
+        <path d="M120 480 Q110 550 100 620 L115 625 Q125 560 135 480 Z" class="gold-fill"/>
+        <!-- Leg Right -->
+        <path d="M180 480 Q190 550 200 620 L185 625 Q175 560 165 480 Z" class="gold-fill"/>
+        <!-- Shoes / Pending -->
+        <path d="M95 620 L120 625 L115 635 L90 630 Z" class="gold-fill"/>
+        <path d="M180 625 L205 620 L210 630 L185 635 Z" class="gold-fill"/>
+      </g>
+
+      <!-- NECK -->
+      <path d="M142 165 L158 165 L158 185 L142 185 Z" class="gold-fill"/>
+
+      <!-- HEAD / KEPALA ARJUNA -->
+      <g id="head" transform="translate(0, 0)">
+        <!-- Wajah / Face Profile (Ksatria Halus) -->
+        <path d="M140 100 Q120 120 135 150 Q145 168 155 165 Q165 140 160 100 Z" class="gold-fill"/>
+        <!-- Hidung Mancung Wayang (Leancana) -->
+        <path d="M132 125 Q120 130 125 138 Q132 142 138 135 Z" class="gold-fill"/>
+        <!-- Mata Melirik Tajam (Liyepan) -->
+        <path d="M135 120 Q145 118 150 123 Q145 126 135 120 Z" fill="#000"/>
+        <!-- Bibir / Senyum Tipis -->
+        <path d="M132 145 Q140 150 145 146" class="detail-line"/>
+        <!-- Sumping / Ear Ornament -->
+        <path d="M158 120 Q175 130 168 150 Q160 155 155 140 Z" class="gold-fill"/>
+        <!-- Gelung / Konde / Mahkota Ksatria Arjuna (Gelung Basuki / Praba) -->
+        <path d="M130 100 Q150 80 170 100 Q180 70 150 50 Q120 70 130 100 Z" class="gold-fill"/>
+        <path d="M140 90 Q150 75 160 90 Q165 60 150 45 Q135 60 140 90 Z" class="carve"/>
+        <!-- Garuda Mungkur (Back Crown Ornament) -->
+        <path d="M165 95 Q195 90 180 120 Q170 115 165 95 Z" class="gold-fill-rev"/>
+      </g>
+    </g>
+
+    <!-- LEFT ARM (Static / Relaxed background arm) -->
+    <g id="arm-left" transform="translate(0,0)">
+      <!-- Upper Arm -->
+      <path d="M125 190 Q100 200 90 230 L105 240 Q115 215 130 205 Z" class="gold-fill"/>
+      <!-- Lower Arm & Hand with Keris / Gesture -->
+      <path d="M90 230 Q70 270 85 300 L100 295 Q90 275 105 240 Z" class="gold-fill"/>
+      <!-- Jari / Fingers -->
+      <path d="M85 300 Q75 310 80 315 Q90 310 95 300 Z" class="gold-fill"/>
+    </g>
+
+    <!-- RIGHT ARM (Dynamic / Controlled by Webcam / Pinch Gesture) -->
+    <!-- Pivot anchor around shoulder: x=175, y=190 -->
+    <g id="arm-right" transform="translate(175, 190) rotate(-15)">
+      <!-- Upper Arm -->
+      <path d="M0 0 Q25 10 35 40 L20 50 Q10 25 -5 10 Z" class="gold-fill"/>
+      <!-- Lower Arm Joint (Rotates or translates via JS) -->
+      <g id="forearm-right" transform="translate(35, 40)">
+        <path d="M0 0 Q30 30 45 60 L30 70 Q15 40 0 10 Z" class="gold-fill"/>
+        <!-- Hand / Palm / Weapon -->
+        <path d="M45 60 Q55 75 50 85 Q40 80 30 70 Z" class="gold-fill"/>
+      </g>
+    </g>
+  </g>
+</svg>

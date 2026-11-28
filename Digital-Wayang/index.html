@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Wayang Fighting Arena - Teater Pakeliran Interaktif</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="arena-container">
+        <!-- TOP HEADER: MODERN CINEMATIC HUD -->
+        <div class="arena-header">
+            <!-- Player 1 HP & Card Info -->
+            <div class="fighter-hud p1-hud">
+                <div class="hud-identity">
+                    <span id="p1-name" class="fighter-name">Arjuna</span>
+                    <span class="player-tag p1-tag">PLAYER 1</span>
+                </div>
+                <div class="health-bar-container">
+                    <div id="p1-hp" class="health-bar" style="width: 100%;"></div>
+                </div>
+                <span id="p1-hp-text" class="hp-text">100 / 100 HP</span>
+            </div>
+
+            <!-- VS & Match Status Center -->
+            <div class="match-center-hud">
+                <div class="vs-badge">VS</div>
+                <div class="match-title">
+                    <h1>WAYANG FIGHTING ARENA</h1>
+                    <span id="match-status" class="match-status">Pilih Tokoh &amp; Mulai Pertarungan</span>
+                </div>
+            </div>
+
+            <!-- Player 2 HP & Card Info -->
+            <div class="fighter-hud p2-hud">
+                <div class="hud-identity">
+                    <span class="player-tag p2-tag">PLAYER 2</span>
+                    <span id="p2-name" class="fighter-name">Bima</span>
+                </div>
+                <div class="health-bar-container">
+                    <div id="p2-hp" class="health-bar" style="width: 100%;"></div>
+                </div>
+                <span id="p2-hp-text" class="hp-text">100 / 100 HP</span>
+            </div>
+        </div>
+
+        <!-- MAIN STAGE AREA (100vw x 100dvh immersive) -->
+        <div class="kelir-screen">
+            <div class="blencong-light"></div>
+            <div class="atmosphere-fog"></div>
+            
+            <!-- Dua Wayang Berhadapan di Arena -->
+            <div id="arena-stage" class="arena-stage">
+                <!-- Fighter 1 (Left Side) -->
+                <div id="fighter-1-container" class="fighter-wrapper p1-wrapper">
+                    <!-- SVG Player 1 -->
+                </div>
+                <!-- Fighter 2 (Right Side) -->
+                <div id="fighter-2-container" class="fighter-wrapper p2-wrapper">
+                    <!-- SVG Player 2 -->
+                </div>
+            </div>
+
+            <!-- CAMERA SENSOR OVERLAY (Compact & Modern) -->
+            <div class="camera-sensor-panel">
+                <div class="sensor-header">
+                    <span>SENSOR KAMERA &amp; AI</span>
+                    <span id="cam-status-badge" class="badge-status inactive">Kamera Mati</span>
+                </div>
+                <div class="sensor-view">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="sensor-canvas" width="320" height="240"></canvas>
+                </div>
+                <div class="sensor-info">
+                    <div id="left-hand-info" class="hand-metric">Tangan Kiri (P1): <span class="val">Tidak Ada</span></div>
+                    <div id="right-hand-info" class="hand-metric">Tangan Kanan (P2): <span class="val">Tidak Ada</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DALANG CONTROL HUB / VISUAL CARD SELECTION -->
+        <div class="control-hub">
+            <div class="hub-selection-group">
+                <!-- P1 Selector Cards -->
+                <div class="selector-group">
+                    <label>PILIHAN PETARUNG 1 (Kontrol Tangan Kiri / Kiri Kamera)</label>
+                    <div class="character-selector" id="p1-selector">
+                        <button class="char-card active" data-char="arjuna" data-p="1">
+                            <span class="char-thumb">🏹</span>
+                            <span class="char-label">Arjuna</span>
+                        </button>
+                        <button class="char-card" data-char="bima" data-p="1">
+                            <span class="char-thumb">⚡</span>
+                            <span class="char-label">Bima</span>
+                        </button>
+                        <button class="char-card" data-char="gatotkaca" data-p="1">
+                            <span class="char-thumb">🛡️</span>
+                            <span class="char-label">Gatotkaca</span>
+                        </button>
+                        <button class="char-card" data-char="semar" data-p="1">
+                            <span class="char-thumb">🌀</span>
+                            <span class="char-label">Semar</span>
+                        </button>
+                        <button class="char-card" data-char="hanoman" data-p="1">
+                            <span class="char-thumb">🔥</span>
+                            <span class="char-label">Hanoman</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- P2 Selector Cards -->
+                <div class="selector-group">
+                    <label>PILIHAN PETARUNG 2 (Kontrol Tangan Kanan / Kanan Kamera)</label>
+                    <div class="character-selector" id="p2-selector">
+                        <button class="char-card" data-char="arjuna" data-p="2">
+                            <span class="char-thumb">🏹</span>
+                            <span class="char-label">Arjuna</span>
+                        </button>
+                        <button class="char-card active" data-char="bima" data-p="2">
+                            <span class="char-thumb">⚡</span>
+                            <span class="char-label">Bima</span>
+                        </button>
+                        <button class="char-card" data-char="gatotkaca" data-p="2">
+                            <span class="char-thumb">🛡️</span>
+                            <span class="char-label">Gatotkaca</span>
+                        </button>
+                        <button class="char-card" data-char="semar" data-p="2">
+                            <span class="char-thumb">🌀</span>
+                            <span class="char-label">Semar</span>
+                        </button>
+                        <button class="char-card" data-char="hanoman" data-p="2">
+                            <span class="char-thumb">🔥</span>
+                            <span class="char-label">Hanoman</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hub-actions">
+                <button id="start-btn" class="btn-primary" disabled>Memuat Model AI...</button>
+                <button id="retry-btn" class="btn-secondary" style="display: none;">Coba Lagi AI</button>
+                <button id="restart-btn" class="btn-secondary" style="display: none;">Pertandingan Ulang</button>
+                <button id="stop-btn" class="btn-secondary" style="display: none;">Matikan Kamera</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Fighting Controller Script -->
+    <script type="module" src="js/theater.js"></script>
+</body>
+</html>

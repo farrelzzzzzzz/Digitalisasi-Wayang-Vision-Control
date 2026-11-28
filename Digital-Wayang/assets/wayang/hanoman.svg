@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 650" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hanomanGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#E5E5E5"/>
+      <stop offset="80%" stop-color="#B0B0B0"/>
+      <stop offset="100%" stop-color="#707070"/>
+    </linearGradient>
+    <linearGradient id="hanomanKain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B0000"/>
+      <stop offset="100%" stop-color="#3A0000"/>
+    </linearGradient>
+    <filter id="shadowHanoman" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <style>
+    .monkey-body { fill: url(#hanomanGold); stroke: #222; stroke-width: 1.5; }
+    .kain { fill: url(#hanomanKain); stroke: #FFD700; stroke-width: 1.5; }
+    .line { stroke: #222; stroke-width: 1.2; fill: none; }
+  </style>
+  <g id="wayang-root" filter="url(#shadowHanoman)">
+    <line x1="150" y1="50" x2="150" y2="640" stroke="#1A0D00" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Hanoman: White monkey king, muscular, tail, dynamic posture -->
+    <g id="torso">
+      <!-- Kain -->
+      <path d="M105 320 Q150 305 195 320 L205 480 Q150 510 95 480 Z" class="kain"/>
+      <!-- Torso Berotot Kera Putih -->
+      <path d="M115 180 Q150 165 185 180 L195 320 Q150 330 105 320 Z" class="monkey-body"/>
+      
+      <!-- Legs -->
+      <g id="legs">
+        <path d="M115 480 Q105 550 95 620 L110 625 Q120 560 130 480 Z" class="monkey-body"/>
+        <path d="M185 480 Q195 550 205 620 L190 625 Q180 560 170 480 Z" class="monkey-body"/>
+      </g>
+
+      <!-- Tail / Ekor Panjang Melengkung -->
+      <path d="M195 450 Q260 500 240 350 Q220 250 270 200" fill="none" stroke="url(#hanomanGold)" stroke-width="8" stroke-linecap="round"/>
+
+      <path d="M140 165 L160 165 L160 185 L140 185 Z" class="monkey-body"/>
+
+      <!-- Head Hanoman (Kera putih bermahkota pendeta/ksatria, taring bawah) -->
+      <g id="head">
+        <path d="M135 95 Q110 115 125 150 Q142 168 155 160 Q170 130 162 95 Z" class="monkey-body"/>
+        <!-- Muncung Kera / Moncong -->
+        <path d="M115 130 Q100 135 110 148 Q125 155 135 140 Z" class="monkey-body"/>
+        <path d="M105 140 L112 147" stroke="#000" stroke-width="2"/>
+        <!-- Mahkota Pendeta Hanoman -->
+        <path d="M130 95 Q150 70 170 95 Q180 50 150 35 Q120 50 130 95 Z" fill="#D4AF37" stroke="#222" stroke-width="1.5"/>
+      </g>
+    </g>
+
+    <!-- Left Arm -->
+    <g id="arm-left">
+      <path d="M120 190 Q95 200 85 230 L100 240 Q110 215 125 205 Z" class="monkey-body"/>
+      <path d="M85 230 Q65 270 80 300 L95 295 Q85 275 100 240 Z" class="monkey-body"/>
+    </g>
+
+    <!-- Right Arm (Dynamic) -->
+    <g id="arm-right" transform="translate(180, 190) rotate(-15)">
+      <path d="M0 0 Q25 10 35 40 L20 50 Q10 25 -5 10 Z" class="monkey-body"/>
+      <g id="forearm-right" transform="translate(35, 40)">
+        <path d="M0 0 Q30 30 45 60 L30 70 Q15 40 0 10 Z" class="monkey-body"/>
+        <path d="M45 60 Q55 75 50 85 Q40 80 30 70 Z" class="monkey-body"/>
+      </g>
+    </g>
+  </g>
+</svg>

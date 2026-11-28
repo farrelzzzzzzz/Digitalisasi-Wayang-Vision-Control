@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 650" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gatotGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE552"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#7A5800"/>
+    </linearGradient>
+    <linearGradient id="gatotWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CC2200"/>
+      <stop offset="50%" stop-color="#881100"/>
+      <stop offset="100%" stop-color="#330000"/>
+    </linearGradient>
+    <filter id="shadowGatot" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <style>
+    .gold { fill: url(#gatotGold); stroke: #331A00; stroke-width: 1.5; }
+    .wing { fill: url(#gatotWing); stroke: #FFD700; stroke-width: 1.5; }
+    .line { stroke: #FFF3B0; stroke-width: 1.2; fill: none; }
+  </style>
+  <g id="wayang-root" filter="url(#shadowGatot)">
+    <line x1="150" y1="50" x2="150" y2="640" stroke="#1A0D00" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Sayap Katingal / Wings (Antakusuma) -->
+    <g id="wings">
+      <path d="M120 200 Q60 150 30 180 Q60 250 125 280 Z" class="wing"/>
+      <path d="M180 200 Q240 150 270 180 Q240 250 175 280 Z" class="wing"/>
+      <path d="M70 185 Q90 210 115 230" class="line"/>
+      <path d="M230 185 Q210 210 185 230" class="line"/>
+    </g>
+
+    <!-- Torso -->
+    <g id="torso">
+      <path d="M110 315 Q150 305 190 315 L200 480 Q150 510 100 480 Z" class="gold"/>
+      <path d="M115 315 L185 315 L190 340 L110 340 Z" class="wing"/>
+      <path d="M120 180 Q150 170 180 180 L190 315 Q150 325 110 315 Z" class="gold"/>
+      <path d="M135 210 Q150 200 165 210 Q170 240 150 275 Q130 240 135 210 Z" class="line"/>
+
+      <!-- Legs -->
+      <g id="legs">
+        <path d="M115 480 Q105 550 95 620 L110 625 Q120 560 130 480 Z" class="gold"/>
+        <path d="M185 480 Q195 550 205 620 L190 625 Q180 560 170 480 Z" class="gold"/>
+      </g>
+
+      <path d="M142 165 L158 165 L158 180 L142 180 Z" class="gold"/>
+
+      <!-- Head Gatotkaca (Kempot / Bermahkota Basuki / Ear ornaments) -->
+      <g id="head">
+        <path d="M138 95 Q115 115 130 145 Q145 165 155 160 Q168 135 162 95 Z" class="gold"/>
+        <path d="M130 120 Q120 125 125 132 Q132 138 138 130 Z" class="gold"/>
+        <path d="M162 115 Q180 125 172 145 Q165 150 158 135 Z" class="gold"/>
+        <path d="M130 95 Q150 75 170 95 Q185 55 150 40 Q115 55 130 95 Z" class="gold"/>
+      </g>
+    </g>
+
+    <!-- Left Arm -->
+    <g id="arm-left">
+      <path d="M120 190 Q95 200 85 230 L100 240 Q110 215 125 205 Z" class="gold"/>
+      <path d="M85 230 Q65 270 80 300 L95 295 Q85 275 100 240 Z" class="gold"/>
+    </g>
+
+    <!-- Right Arm (Dynamic) -->
+    <g id="arm-right" transform="translate(180, 190) rotate(-15)">
+      <path d="M0 0 Q25 10 35 40 L20 50 Q10 25 -5 10 Z" class="gold"/>
+      <g id="forearm-right" transform="translate(35, 40)">
+        <path d="M0 0 Q30 30 45 60 L30 70 Q15 40 0 10 Z" class="gold"/>
+        <path d="M45 60 Q55 75 50 85 Q40 80 30 70 Z" class="gold"/>
+      </g>
+    </g>
+  </g>
+</svg>
